@@ -1,16 +1,14 @@
 package com.koreait.koreaitparkingsystem.vo;
 
+import lombok.*;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
-@Data
+@Getter
 @Builder
-@NoArgsConstructor
 @AllArgsConstructor
+@NoArgsConstructor
+@ToString
 public class DiscountPolicyVO {
-    String car_type_code;
-    int discount_rate;
+
+    private String carTypeCode;
+    private int discountRate;
 }

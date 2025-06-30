@@ -1,22 +1,18 @@
 package com.koreait.koreaitparkingsystem.vo;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.extern.log4j.Log4j2;
-import org.checkerframework.checker.units.qual.N;
+import lombok.*;
 
-@Data
+@Getter
 @Builder
-@NoArgsConstructor
 @AllArgsConstructor
+@NoArgsConstructor
 public class PricingPolicyVO {
-    Integer id;
-    String name;
-    int price;
-    int discount_rate;
-    int duration_minutes;
-    boolean is_additional;
-    boolean is_daily_max;
+
+  private int id;
+  private String name;
+  private int price;
+
+  private int durationMinutes;
+  private boolean isAdditional;
+  private boolean isDailyMax;
 }
