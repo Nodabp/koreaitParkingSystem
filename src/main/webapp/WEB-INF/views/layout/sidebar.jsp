@@ -39,7 +39,7 @@
         <div class="sb-sidenav-footer">
             <c:if test="${not empty sessionScope.admin}">
             <div class="small">Logged in as:</div>
-                ${sessionScope.admin.username}님 환영합니다.
+                ${sessionScope.admin.username}님 로그인 중
         </div>
         </c:if>
     </nav>

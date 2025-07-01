@@ -30,12 +30,17 @@ public class DashboardController extends HttpServlet {
         // 대시보드 구현.
         List<ParkingSpotDTO> spots = ParkingSpotService.INSTANCE.getParkingSpots();
         int usedCount = (int) spots.stream().filter(ParkingSpotDTO::isOccupied).count();
-        int availableCount = spots.size() - usedCount;
+        int spotSize = spots.size();
+        int availableCount = spotSize - usedCount;
+
+        log.info("usedCount: {}, availableCount: {}", usedCount, availableCount);
 
         req.setAttribute("spots", spots);
+        req.setAttribute("spotSize", spotSize);
         req.setAttribute("usedCount", usedCount);
         req.setAttribute("availableCount", availableCount);
         req.setAttribute("overstayedCount", 0); // 추후 구현
+
         req.getRequestDispatcher("/WEB-INF/views/main.jsp").forward(req, resp);
     }
 
