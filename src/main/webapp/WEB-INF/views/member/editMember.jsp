@@ -59,6 +59,12 @@
         </div>
 
         <button type="submit" class="btn btn-primary">수정 완료</button>
+
+
+        <c:url var="editUrl" value="/removeMember.do">
+          <c:param name="carNumber" value="${member.carNumber}"/>
+        </c:url>
+        <a href="${editUrl}" class="btn btn-danger">삭제</a>
         <a href="/members.do" class="btn btn-secondary">취소</a>
       </form>
     </main>

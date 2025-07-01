@@ -21,6 +21,9 @@ public class vehicleOutController extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        log.info("*************vehicleOutController(doGet)*************");
+        String carNumber = req.getParameter("carNumber") != null ? req.getParameter("carNumber") : "";
+        req.setAttribute("carNumber", carNumber);
         req.getRequestDispatcher("/WEB-INF/views/out/vehicleOut.jsp").forward(req,resp);
     }
 

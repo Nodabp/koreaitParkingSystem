@@ -38,5 +38,6 @@ class MonthlyMemberDAOTest {
 
     @Test
     void deleteMemberByCarNumber() {
+        monthlyMemberDAO.deleteMemberByCarNumber("123456");
     }
 }

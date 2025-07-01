@@ -76,7 +76,8 @@
             <form action="/vehicleOut.do" method="post" class="row mb-3">
                 <label for="carNumber" class="col-sm-2 col-form-label">차량번호</label>
                 <div class="col-sm-4">
-                    <input type="text" name="carNumber" id="carNumber" class="form-control" value="${carNumber}" />
+                    <input type="text" name="carNumber" id="carNumber" class="form-control" value="${carNumber}"
+                    placeholder="${carNumber}"/>
                 </div>
                 <div class="col-sm-2">
                     <input type="submit" value="검색" class="btn btn-primary" />

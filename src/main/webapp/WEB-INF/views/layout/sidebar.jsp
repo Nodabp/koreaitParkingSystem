@@ -18,14 +18,15 @@
                     <div class="sb-nav-link-icon"><i class="fa-solid fa-car-rear"></i></div>
                     차량 출차
                 </a>
-                <a class="nav-link" href="page/search/search.jsp">
+                <a class="nav-link" href="/search.do">
                     <div class="sb-nav-link-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
                     차량 검색
                 </a>
-                <a class="nav-link" href="page/statement/parkingStatus.jsp">
-                    <div class="sb-nav-link-icon"><i class="fa-solid fa-eye"></i></div>
-                    실시간 현황
-                </a>
+                    <%-- 구현 필요 여부 판단 중. --%>
+<%--                <a class="nav-link" href="page/statement/parkingStatus.jsp">--%>
+<%--                    <div class="sb-nav-link-icon"><i class="fa-solid fa-eye"></i></div>--%>
+<%--                    실시간 현황--%>
+<%--                </a>--%>
                 <a class="nav-link" href="/members.do">
                     <div class="sb-nav-link-icon"><i class="fa-solid fa-list"></i></div>
                     회원 관리

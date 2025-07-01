@@ -61,7 +61,7 @@
                 </div>
 
                 <div class="row mb-3">
-                    <label class="col-sm-2 col-form-label">입차 시간</label>
+                    <label class="col-sm-2 col-form-label" for="inTime">입차 시간</label>
                     <div class="col-sm-4">
                         <input type="text" name="inTime" class="form-control"
                                value="<%= new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new java.util.Date()) %>"

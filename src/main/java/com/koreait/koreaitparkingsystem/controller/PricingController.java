@@ -15,7 +15,7 @@ import java.io.IOException;
 @Log4j2
 @WebServlet (urlPatterns = {"/pricing.do"})
 public class PricingController extends HttpServlet {
-//    private final PricingService pricingService = PricingService.instance();
+    private final PricingService pricingService = PricingService.INSTANCE;
     // 요금 관리 페이지 화면 열기 위해 사용
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
@@ -44,8 +44,6 @@ public class PricingController extends HttpServlet {
         pricingPolicyDTO.setId(id);
         pricingPolicyDTO.setPrice(price);
 
-        // 서비스 호출해서 새로운 객체 생성 -> 수정하기
-        PricingService pricingService = PricingService.INSTANCE;
 
         resp.sendRedirect("/pricing.do");
     }
