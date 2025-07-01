@@ -29,7 +29,7 @@
                 <div class="row mb-3">
                     <label class="col-sm-2 col-form-label">기본 1시간 요금</label>
                     <div class="col-sm-4">
-                        <input type="number" name="baseFee" class="form-control" value="${fee.baseFee}" required
+                        <input type="number" name="baseFee" class="form-control" value="${baseFee}" required
                                placeholder="3000원"/>
                     </div>
                 </div>

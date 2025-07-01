@@ -22,6 +22,7 @@ public class PricingController extends HttpServlet {
         PricingService pricingService = PricingService.INSTANCE;
         Object fee = null;
         req.setAttribute("fee", fee);
+        
 
         req.getRequestDispatcher("/WEB-INF/views/pricing/pricing.jsp").forward(req, resp);
     }
@@ -43,7 +44,6 @@ public class PricingController extends HttpServlet {
         PricingPolicyDTO pricingPolicyDTO = new PricingPolicyDTO();
         pricingPolicyDTO.setId(id);
         pricingPolicyDTO.setPrice(price);
-
 
         resp.sendRedirect("/pricing.do");
     }

@@ -1,4 +1,4 @@
-package com.koreait.koreaitparkingsystem.controller;
+package com.koreait.koreaitparkingsystem.controller.outController;
 
 import com.koreait.koreaitparkingsystem.dao.ParkingSpotDAO;
 import com.koreait.koreaitparkingsystem.dao.ParkingLogDAO;
@@ -33,6 +33,7 @@ public class vehicleOutController extends HttpServlet {
 
 
         ParkingLogVO logVO = parkingLogDAO.selectLastLogByCarNumber(carNumber);
+
         if (logVO != null) {
             req.setAttribute("inTime", logVO.getInTime());
             req.setAttribute("fee", logVO.getFee());

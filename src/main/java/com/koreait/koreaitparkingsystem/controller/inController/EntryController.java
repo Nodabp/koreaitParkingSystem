@@ -1,7 +1,6 @@
-package com.koreait.koreaitparkingsystem.controller;
+package com.koreait.koreaitparkingsystem.controller.inController;
 
 import com.koreait.koreaitparkingsystem.dto.CarDTO;
-import com.koreait.koreaitparkingsystem.dto.ParkingLogDTO;
 import com.koreait.koreaitparkingsystem.service.EntryService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -11,7 +10,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.log4j.Log4j2;
 
 import java.io.IOException;
-import java.time.LocalDateTime;
 
 @Log4j2
 @WebServlet("/entry.do")
