@@ -16,6 +16,21 @@ public enum ParkingSpotService {
     private final ParkingSpotDAO parkingSpotDAO = ParkingSpotDAO.INSTANCE;
     private final ModelMapper modelMapper = MapperUtil.INSTANCE.getInstance();
 
+    public Integer assignSpot() {
+        return parkingSpotDAO.assignSpot();
+    }
+
+    public void occupySpot(int spotNumber) {
+        parkingSpotDAO.occupySpot(spotNumber);
+    }
+
+    public void releaseSpot(int spotNumber) {
+        parkingSpotDAO.releaseSpot(spotNumber);
+    }
+
+    public int selectAvailableSpotCount(){
+      return parkingSpotDAO.selectAvailableSpotCount();
+    }
 
     public List<ParkingSpotDTO> getParkingSpots() {
 

@@ -9,6 +9,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 public enum CarDAO {
 INSTANCE;
@@ -56,6 +58,27 @@ INSTANCE;
             preparedStatement.setString(1, carNumber);
             @Cleanup ResultSet resultSet = preparedStatement.executeQuery();
            return resultSet.next() && resultSet.getInt(1) > 0;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    public List<CarVO> selectAllCars() {
+        String sql = "select * from car";
+        List<CarVO> carVOList = new ArrayList<>();
+        try {
+            @Cleanup Connection connection = DBConnection.INSTANCE.getConnection();
+            @Cleanup PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            @Cleanup ResultSet resultSet = preparedStatement.executeQuery();
+            while (resultSet.next()) {
+                CarVO carVO = CarVO.builder()
+                        .carNumber(resultSet.getString("car_number"))
+                        .carTypeCode(resultSet.getString("car_type_code"))
+                        .driverName(resultSet.getString("driver_name"))
+                        .phone(resultSet.getString("phone"))
+                        .build();
+                carVOList.add(carVO);
+            }
+            return carVOList;
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

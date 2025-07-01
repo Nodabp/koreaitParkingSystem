@@ -12,10 +12,14 @@ import java.time.LocalDateTime;
 public enum EntryService {
     INSTANCE;
 
-    private final CarService carService = CarService.INSTANCE;
-    private final ParkingSpotDAO spotDAO = ParkingSpotDAO.INSTANCE;
-    private final ParkingLogDAO logDAO = ParkingLogDAO.INSTANCE;
+
     private final ModelMapper modelMapper = MapperUtil.INSTANCE.getInstance();
+    private final CarService carService = CarService.INSTANCE;
+
+    private final ParkingLogDAO logDAO = ParkingLogDAO.INSTANCE;
+
+    private final ParkingLogService logService = ParkingLogService.INSTANCE;
+    private final ParkingSpotService spotService = ParkingSpotService.INSTANCE;
 
     public void processEntry(CarDTO carDTO) {
         // 1. 차량 등록 여부 확인
@@ -24,7 +28,7 @@ public enum EntryService {
         }
 
         // 2. 빈 자리 배정
-        Integer spot = spotDAO.assignSpot();
+        Integer spot = spotService.assignSpot();
         if (spot == null) {
             throw new RuntimeException("현재 빈 주차 공간이 없습니다. 입차할 수 없습니다.");
         }
@@ -42,6 +46,6 @@ public enum EntryService {
         logDAO.insertEntry(logVO);
 
         // 5. 주차 공간 상태 업데이트
-        spotDAO.occupySpot(spot);
+        spotService.occupySpot(spot);
     }
 }

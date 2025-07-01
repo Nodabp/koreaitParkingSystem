@@ -55,7 +55,7 @@ public enum ParkingSpotDAO {
         }
     }
 
-    public int getAvailableSpotCount() {
+    public int selectAvailableSpotCount() {
         String sql = "SELECT COUNT(*) FROM parking_spot WHERE is_occupied = FALSE";
         try {
             @Cleanup Connection connection = DBConnection.INSTANCE.getConnection();
@@ -79,7 +79,7 @@ public enum ParkingSpotDAO {
             @Cleanup ResultSet rs = preparedStatement.executeQuery();
             while (rs.next()) {
                 ParkingSpotVO parkingSpotVO = ParkingSpotVO.builder()
-                        .spotNumber(Integer.parseInt(rs.getString("spot_number")))
+                        .spotNumber(rs.getInt("spot_number"))
                         .isOccupied(rs.getBoolean("is_occupied"))
                         .build();
                 parkingSpots.add(parkingSpotVO);

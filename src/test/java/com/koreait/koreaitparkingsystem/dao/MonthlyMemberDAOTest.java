@@ -18,6 +18,7 @@ class MonthlyMemberDAOTest {
 
     @Test
     void isValidMember() {
+        System.out.println(monthlyMemberDAO.isValidMember("77사7777"));
     }
 
     @Test

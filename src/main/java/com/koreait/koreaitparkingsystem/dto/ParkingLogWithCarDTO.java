@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.Date;
 
 @Data
 @Builder
@@ -22,4 +23,22 @@ public class ParkingLogWithCarDTO {
     private LocalDateTime inTime;
     private LocalDateTime outTime;
     private int fee; // 일단 비워둠.
+
+    public Date getInTimeAsDate() {
+        return inTime != null ? java.sql.Timestamp.valueOf(inTime) : null;
+    }
+
+    public Date getOutTimeAsDate() {
+        return outTime != null ? java.sql.Timestamp.valueOf(outTime) : null;
+    }
+
+    public String getCarTypeName() {
+        return switch (carTypeCode) {
+            case "compact" -> "경차";
+            case "disabled" -> "장애인";
+            case "electric" -> "전기차";
+            case "normal" -> "일반";
+            default -> "기타";
+        };
+    }
 }

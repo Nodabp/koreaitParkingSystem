@@ -1,4 +1,5 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <!-- Search Page -->
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
@@ -27,7 +28,7 @@
         <!-- 여기서 부터 메인 작업 시작. -->
         <main>
             <div class="container-fluid px-4">
-                <h1 class="mt-4">회원 목록</h1>
+                <h1 class="mt-4">차량 목록</h1>
                 <div class="card mb-4">
                     <div class="card-header">
                         <i class="fas fa-table me-1"></i>
@@ -49,22 +50,23 @@
                             </thead>
                             <tbody>
                             <%-- 반복될 부분 , 공백문자 대비 url jstl 코딩 , 파라미터로 넘길것. --%>
-                            <c:forEach var="member" items="${members}">
+                            <c:forEach var="log" items="${Logs}">
                                 <tr class="text-center">
+                                    <td><c:out value="${log.carNumber}" /></td>
+                                    <td><c:out value="${log.carTypeName}" /></td>
+                                    <td><c:out value="${log.parkingSpot}" /></td>
+                                    <td><c:out value="${log.driverName}" /></td>
+                                    <td><c:out value="${log.phone}" /></td>
+                                    <td><fmt:formatDate value="${log.inTimeAsDate}" pattern="yyyy-MM-dd HH:mm" /></td>
                                     <td>
-                                        <c:url var="editUrl" value="/editMember.do">
-                                            <c:param name="carNumber" value="${member.carNumber}"/>
-                                        </c:url>
-                                        <a class="text-decoration-none text-dark fw-bold"
-                                           href="${editUrl}"><c:out value="${member.carNumber}"/></a>
-
+                                        <c:choose>
+                                            <c:when test="${not empty log.outTimeAsDate}">
+                                                <fmt:formatDate value="${log.outTimeAsDate}" pattern="yyyy-MM-dd HH:mm" />
+                                            </c:when>
+                                            <c:otherwise>-</c:otherwise>
+                                        </c:choose>
                                     </td>
-                                    <td><c:out value="${member.carType}"/></td>
-                                    <td><c:out value="${member.parkingArea}"/></td>
-                                    <td><c:out value="${member.driverName}"/></td>
-                                    <td><c:out value="${member.phone}"/></td>
-                                    <td><c:out value="${member.startDate}"/></td>
-                                    <td><c:out value="${member.endDate}"/></td>
+                                    <td><c:out value="${log.fee}" default="0" /> 원</td>
                                 </tr>
                             </c:forEach>
 

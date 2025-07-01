@@ -1,7 +1,8 @@
 package com.koreait.koreaitparkingsystem.controller;
 
-import com.koreait.koreaitparkingsystem.dao.PricingPolicyDAO;
+import com.koreait.koreaitparkingsystem.dto.DiscountPolicyDTO;
 import com.koreait.koreaitparkingsystem.dto.PricingPolicyDTO;
+import com.koreait.koreaitparkingsystem.service.DiscountService;
 import com.koreait.koreaitparkingsystem.service.PricingService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -11,6 +12,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.log4j.Log4j2;
 
 import java.io.IOException;
+import java.util.List;
 
 @Log4j2
 @WebServlet (urlPatterns = {"/pricing.do"})
@@ -19,32 +21,53 @@ public class PricingController extends HttpServlet {
     // 요금 관리 페이지 화면 열기 위해 사용
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        PricingService pricingService = PricingService.INSTANCE;
-        Object fee = null;
-        req.setAttribute("fee", fee);
-        
+        // 1. 요금 정책 조회
+        List<PricingPolicyDTO> pricingList = PricingService.INSTANCE.searchAllPolicies();
+
+        // 2. 할인 정책 조회
+        List<DiscountPolicyDTO> discountList = DiscountService.INSTANCE.searchAllDiscounts();
+
+        // 3. JSP에 전달
+        req.setAttribute("pricingList", pricingList);
+        req.setAttribute("discountList", discountList);
+
+        // 4. 결과 메시지 있으면 전달
+        String resultMessage = (String) req.getAttribute("resultMessage");
+        if (resultMessage != null) {
+            req.setAttribute("resultMessage", resultMessage);
+        }
 
         req.getRequestDispatcher("/WEB-INF/views/pricing/pricing.jsp").forward(req, resp);
     }
 
-
-    // 요금수정관리를 위해 doPost를 사용한다. -> 많은 데이터를 사용, 민감한 정보를 보낼때 사용.(주소록에 보이지 않음), 로그인,회원가입 비밀번호 등 사용됨.
-    // 요금관리 페이지에서는 기본요금, 추가요금, 일일최대요금 수정 등 할 수 있다. -> 요금관리페이지에서 액션 처리용으로 사용
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        try {
+            // 1. 요금 정책 업데이트
+            PricingService.INSTANCE.editPricingPolicy(new PricingPolicyDTO(1, "기본요금",
+                    Integer.parseInt(req.getParameter("baseFee")), 30, true, false));
+            PricingService.INSTANCE.editPricingPolicy(new PricingPolicyDTO(2, "추가요금",
+                    Integer.parseInt(req.getParameter("extraFee")), 30, true, false));
+            PricingService.INSTANCE.editPricingPolicy(new PricingPolicyDTO(3, "일일최대요금",
+                    Integer.parseInt(req.getParameter("maxFee")), 0, false, true));
 
-        // 사용자가 보낸 값을 가져오기, 파라미터로 id 가져오기.
-        int id = Integer.parseInt(req.getParameter("id"));
-        int price = Integer.parseInt(req.getParameter("price"));
+            // 2. 할인 정책 업데이트
+            DiscountService.INSTANCE.editDiscountPolicy(new DiscountPolicyDTO("disabled",
+                    Integer.parseInt(req.getParameter("disabledDiscount"))));
+            DiscountService.INSTANCE.editDiscountPolicy(new DiscountPolicyDTO("compact",
+                    Integer.parseInt(req.getParameter("compactDiscount"))));
+            DiscountService.INSTANCE.editDiscountPolicy(new DiscountPolicyDTO("electric",
+                    Integer.parseInt(req.getParameter("electricDiscount"))));
+            DiscountService.INSTANCE.editDiscountPolicy(new DiscountPolicyDTO("normal",
+                    Integer.parseInt(req.getParameter("normalDiscount"))));
 
-        log.info("수정이 완료되었습니다. {}, {}", id, price);
+            req.setAttribute("resultMessage", "요금 및 할인 정책이 성공적으로 저장되었습니다.");
+        } catch (Exception e) {
+            e.printStackTrace();
+            req.setAttribute("resultMessage", "저장 중 오류가 발생했습니다.");
+        }
 
-
-        // DTO를 가져와서 새로운 객체 생성 -> 담기
-        PricingPolicyDTO pricingPolicyDTO = new PricingPolicyDTO();
-        pricingPolicyDTO.setId(id);
-        pricingPolicyDTO.setPrice(price);
-
-        resp.sendRedirect("/pricing.do");
+        doGet(req, resp); // 다시 조회 화면으로 이동 (리다이렉트 해도됨..)
     }
+
 }

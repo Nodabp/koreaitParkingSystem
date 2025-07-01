@@ -9,6 +9,10 @@ import com.koreait.koreaitparkingsystem.util.MapperUtil;
 
 import org.modelmapper.ModelMapper;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
 public enum CarService {
     INSTANCE;
 
@@ -18,6 +22,12 @@ public enum CarService {
     CarService() {
         carDAO = CarDAO.INSTANCE;
         modelMapper = MapperUtil.INSTANCE.getInstance();
+    }
+
+    // Car 전체 조회 메서드 반환.
+    public List<CarDTO> getAllCars() {
+        List<CarVO> vos = carDAO.selectAllCars();
+        return vos.stream().map(vo -> modelMapper.map(vo, CarDTO.class)).collect(Collectors.toList());
     }
 
     // 차량 정보 조회 (DTO 입력 → DTO 반환)

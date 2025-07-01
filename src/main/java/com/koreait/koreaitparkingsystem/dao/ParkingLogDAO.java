@@ -110,4 +110,28 @@ public enum ParkingLogDAO {
         }
         return null;
     }
+
+    public List<ParkingLogVO> selectAllLog() {
+        String sql = "SELECT * FROM parking_log ORDER BY out_time DESC";
+        List<ParkingLogVO> list = new ArrayList<>();
+        try {
+            @Cleanup Connection connection = DBConnection.INSTANCE.getConnection();
+            @Cleanup PreparedStatement pstmt = connection.prepareStatement(sql);
+            @Cleanup ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                list.add(ParkingLogVO.builder()
+                        .id(rs.getInt("id"))
+                        .carNumber(rs.getString("car_number"))
+                        .carTypeCode(rs.getString("car_type_code"))
+                        .parkingSpot(rs.getInt("parking_spot"))
+                        .inTime(rs.getTimestamp("in_time").toLocalDateTime())
+                        .outTime(rs.getTimestamp("out_time") == null ? null : rs.getTimestamp("out_time").toLocalDateTime())
+                        .fee(rs.getInt("fee"))
+                        .build());
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return list;
+    }
 }

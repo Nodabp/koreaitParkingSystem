@@ -1,6 +1,7 @@
 package com.koreait.koreaitparkingsystem.dao;
 
 import com.koreait.koreaitparkingsystem.util.DBConnection;
+import com.koreait.koreaitparkingsystem.vo.DiscountPolicyVO;
 import lombok.Cleanup;
 import lombok.extern.log4j.Log4j2;
 
@@ -8,6 +9,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 @Log4j2
 public enum DiscountPolicyDAO {
@@ -67,4 +70,40 @@ public enum DiscountPolicyDAO {
             log.error(e);
         }
     }
+
+    public List<DiscountPolicyVO> selectAll() {
+        String sql = "select * from discount_policy";
+        List<DiscountPolicyVO> list = new ArrayList<>();
+
+        try {
+            @Cleanup Connection connection = DBConnection.INSTANCE.getConnection();
+            @Cleanup PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            @Cleanup ResultSet resultSet = preparedStatement.executeQuery();
+            while (resultSet.next()) {
+                DiscountPolicyVO discountPolicyVO = DiscountPolicyVO.builder()
+                        .carTypeCode(resultSet.getString("car_type_code"))
+                        .discountRate(resultSet.getInt("discount_rate"))
+                        .build();
+                list.add(discountPolicyVO);
+            }
+        } catch (SQLException e) {
+            log.error(e);
+        }
+        return list;
+    }
+
+    public void update(DiscountPolicyVO vo) {
+        String sql = "update discount_policy set discount_rate=? where car_type_code=?";
+        try {
+            @Cleanup Connection connection = DBConnection.INSTANCE.getConnection();
+            @Cleanup PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setInt(1, vo.getDiscountRate());
+            preparedStatement.setString(2, vo.getCarTypeCode());
+            preparedStatement.executeUpdate();
+        } catch (SQLException e) {
+            log.error(e);
+        }
+    }
+
+
 }
