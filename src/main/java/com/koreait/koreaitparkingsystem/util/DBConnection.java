@@ -20,7 +20,7 @@ public enum DBConnection {
 
         config.setDriverClassName("org.mariadb.jdbc.Driver");
         config.setJdbcUrl("jdbc:mariadb://sa98077.ipdisk.co.kr:3306/koreaPark");
-        config.setUsername("kmk");
+        config.setUsername("kdh");
         config.setPassword("REMOVED_CREDENTIAL");
         config.addDataSourceProperty("cachePrepStmts", "true"); // ps
         config.addDataSourceProperty("prepStmtCacheSize", "250"); // ps의 캐시 크기
