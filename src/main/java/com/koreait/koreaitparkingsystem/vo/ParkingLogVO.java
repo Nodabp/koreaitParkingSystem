@@ -6,10 +6,10 @@ import java.time.LocalDateTime;
 
 @Getter
 @Builder
+@ToString
 @AllArgsConstructor
 @NoArgsConstructor
 public class ParkingLogVO {
-
     private int id;
     private String carNumber;
     private String carTypeCode;
