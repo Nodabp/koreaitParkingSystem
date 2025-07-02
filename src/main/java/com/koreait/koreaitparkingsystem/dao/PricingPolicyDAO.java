@@ -51,4 +51,20 @@ public enum PricingPolicyDAO {
             throw new RuntimeException(e);
         }
     }
+    public int selectPriceById(int id){
+        String sql = "SELECT price FROM pricing_policy WHERE id = ?";
+        try {
+            @Cleanup Connection connection = DBConnection.INSTANCE.getConnection();
+            @Cleanup PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setInt(1, id);
+            preparedStatement.executeQuery();
+            @Cleanup ResultSet resultSet = preparedStatement.executeQuery();
+            if(resultSet.next()){
+                return resultSet.getInt("price");
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return 0;
+    }
 }

@@ -41,4 +41,5 @@ public class ParkingLogWithCarDTO {
             default -> "기타";
         };
     }
+
 }

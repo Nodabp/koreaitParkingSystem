@@ -31,8 +31,8 @@ public enum CarService {
     }
 
     // 차량 정보 조회 (DTO 입력 → DTO 반환)
-    public CarDTO getCar(CarDTO dto) {
-        CarVO vo = carDAO.selectCarByNum(dto.getCarNumber());
+    public CarDTO getCar(String carNumber) {
+        CarVO vo = carDAO.selectCarByNum(carNumber);
         return vo != null ? modelMapper.map(vo, CarDTO.class) : null;
     }
 

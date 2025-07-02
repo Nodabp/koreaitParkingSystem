@@ -17,11 +17,5 @@ public class DisCountController extends HttpServlet {
         log.info("***************DisCountController(doGet)*************");
         req.getRequestDispatcher("/WEB-INF/views/out/disCount.jsp").forward(req, resp);
     }
-    @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        log.info("***************DisCountController(doPost)*************");
-        String carNumber = req.getParameter("carNumber");
-        log.info("carNumber: {}", carNumber);
-        req.setAttribute("carNumber", carNumber);
-    }
 }
+

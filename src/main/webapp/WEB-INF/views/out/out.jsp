@@ -1,5 +1,6 @@
 <!-- Vehicle Out Page -->
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <!DOCTYPE html>
 
@@ -14,6 +15,23 @@
     <!--폰트 어썸 임폿 -->
     <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
 
+    <script>
+        window.onload = function () {
+            <c:choose>
+            <c:when test="${result.success}">
+            alert("출차 완료 \n" +
+                "차량번호: ${result.carNumber}\n" +
+                "요금: ${result.fee}원\n" +
+                "장시간 주차 횟수: ${result.longParkingDays}회\n" +
+                "<c:if test='${isMonthly}'>※ 정액제 회원입니다.</c:if>");
+            </c:when>
+            <c:otherwise>
+            alert("출차 실패 \n사유: ${result.message}");
+            </c:otherwise>
+            </c:choose>
+        }
+    </script>
+
 </head>
 
 <body class="sb-nav-fixed">
@@ -25,13 +43,8 @@
     <div id="layoutSidenav_content">
         <!-- 여기서 부터 메인 작업 시작. -->
         <main class="container-fluid px-4">
-            <h1 class="mt-5">출차 처리 완료</h1>
-            <form action="vehicleOut.do" method="post" class="mt-4">
-                <div class="alert alert-success" role="alert">
-                    출차 처리되었습니다.
-                </div>
-                <a href="/main.do" class="btn btn-success">메인메뉴</a>
-            </form>
+            <h2>출차 결과</h2>
+            <p><a href="/">돌아가기</a></p>
         </main>
         <!-- footer 영역 -->
         <%@ include file="../layout/footer.jsp" %>

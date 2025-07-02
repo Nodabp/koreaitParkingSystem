@@ -16,18 +16,15 @@ public enum ParkingLogService {
     private final ParkingLogDAO dao = ParkingLogDAO.INSTANCE;
     private final ModelMapper modelMapper = MapperUtil.INSTANCE.getInstance();
 
-    // CREATE
     public void addParkingLog(ParkingLogDTO dto) {
         ParkingLogVO vo = modelMapper.map(dto, ParkingLogVO.class);
         dao.insertEntry(vo);
     }
 
-    // UPDATE
     public void editExitLog(String carNumber, LocalDateTime outTime, int fee) {
         dao.updateExit(carNumber, Timestamp.valueOf(outTime), fee);
     }
 
-    // READ
     public ParkingLogDTO searchActiveLog(String carNumber) {
         ParkingLogVO vo = dao.selectActiveLogByCarNumber(carNumber);
         return vo != null ? modelMapper.map(vo, ParkingLogDTO.class) : null;
@@ -52,7 +49,7 @@ public enum ParkingLogService {
                 .toList();
     }
 
-    // DELETE (예정)
+    // DELETE (미정)
     public void removeLog(int id) {
         // 추후 구현 시 DAO에 deleteById 추가
     }

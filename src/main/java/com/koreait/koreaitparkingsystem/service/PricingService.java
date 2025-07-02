@@ -21,12 +21,16 @@ public enum PricingService {
         PricingPolicyVO vo = modelMapper.map(pricingPolicyDTO,PricingPolicyVO.class);
         dao.updatePolicy(vo);
     }
+
     public List<PricingPolicyDTO> searchAllPolicies() {
         List<PricingPolicyVO> vos = dao.selectAllPolicies();
 //        return vos.stream().map(vo -> modelMapper.map(vo, PricingPolicyDTO.class)).collect(Collectors.toList()); 자바 구버전용...
         return vos.stream()
                 .map(vo -> modelMapper.map(vo, PricingPolicyDTO.class))
                 .toList(); // .collect(Collectors.toList()) 를 대체함.
+    }
+    public int searchPriceById(int id){
+        return dao.selectPriceById(id);
     }
 
 }

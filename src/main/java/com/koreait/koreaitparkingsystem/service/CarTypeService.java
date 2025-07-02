@@ -12,9 +12,8 @@ import java.util.stream.Collectors;
 public enum CarTypeService {
     INSTANCE;
 
-
-    private CarTypeDAO carTypeDAO = CarTypeDAO.INSTANCE;
-    private ModelMapper modelMapper = MapperUtil.INSTANCE.getInstance();
+    private final CarTypeDAO carTypeDAO = CarTypeDAO.INSTANCE;
+    private final ModelMapper modelMapper = MapperUtil.INSTANCE.getInstance();
 
     public List<CarTypeDTO> getAllCarTypes() {
         List<CarTypeVO> vo = carTypeDAO.selectCarType();
