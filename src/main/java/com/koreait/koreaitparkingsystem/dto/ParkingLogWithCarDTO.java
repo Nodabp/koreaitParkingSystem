@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.Date;
 
@@ -41,5 +42,11 @@ public class ParkingLogWithCarDTO {
             default -> "기타";
         };
     }
+    // 계산된 필드
+    public boolean getOverstayed() {
+        LocalDateTime baseTime = (outTime != null) ? outTime : LocalDateTime.now();
+        return outTime == null && Duration.between(inTime, baseTime).toHours() >= 12;
+    }
+
 
 }

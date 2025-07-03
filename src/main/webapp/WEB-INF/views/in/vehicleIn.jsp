@@ -25,55 +25,63 @@
     <%@ include file="../layout/sidebar.jsp" %>
     <div id="layoutSidenav_content">
         <!-- 여기서 부터 메인 작업 시작. -->
-        <main class="container-fluid px-4">
-            <h1 class="mt-4">입차 관리</h1>
-            <form action="${pageContext.request.contextPath}/entry.do" method="post" class="mt-3">
-                <div class="row mb-3">
-                    <label for="carNumber" class="col-sm-2 col-form-label">차량번호</label>
-                    <div class="col-sm-4">
-                        <input type="text" name="carNumber" id="carNumber" class="form-control" required/>
-                    </div>
-                </div>
+        <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
-                <div class="row mb-3">
-                    <label for="carTypeCode" class="col-sm-2 col-form-label">차량 유형</label>
-                    <div class="col-sm-4">
-                        <select name="carTypeCode" id="carTypeCode" class="form-select" required>
-                            <option value="normal" selected>일반</option>
-                            <option value="disabled">장애인</option>
-                            <option value="compact">경차</option>
-                        </select>
-                    </div>
-                </div>
+        <main class="container-fluid px-4 py-4">
+            <h1 class="mb-4">입차 관리</h1>
+            <ol class="breadcrumb mb-4">
+                <li class="breadcrumb-item active">입차 등록</li>
+            </ol>
 
-                <div class="row mb-3">
-                    <label for="driverName" class="col-sm-2 col-form-label">운전자명</label>
-                    <div class="col-sm-4">
-                        <input type="text" name="driverName" id="driverName" class="form-control" required/>
-                    </div>
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark text-white">
+                    <i class="fas fa-sign-in-alt me-2"></i> 차량 입차 등록
                 </div>
+                <div class="card-body bg-light">
+                    <form action="${pageContext.request.contextPath}/entry.do" method="post" class="row g-4">
 
-                <div class="row mb-3">
-                    <label for="phone" class="col-sm-2 col-form-label">연락처</label>
-                    <div class="col-sm-4">
-                        <input type="text" name="phone" id="phone" class="form-control" required/>
-                    </div>
-                </div>
+                        <div class="col-md-6">
+                            <label for="carNumber" class="form-label fw-semibold">차량번호</label>
+                            <input type="text" name="carNumber" id="carNumber" class="form-control" required placeholder="예: 12가3456" />
+                        </div>
 
-                <div class="row mb-3">
-                    <label class="col-sm-2 col-form-label" for="inTime">입차 시간</label>
-                    <div class="col-sm-4">
-                        <input type="text" name="inTime" class="form-control"
-                               value="<%= new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new java.util.Date()) %>"
-                               readonly/>
-                    </div>
-                </div>
+                        <div class="col-md-6">
+                            <label for="carTypeCode" class="form-label fw-semibold">차량 유형</label>
+                            <select name="carTypeCode" id="carTypeCode" class="form-select" required>
+                                <option value="normal" selected>일반</option>
+                                <option value="disabled">장애인</option>
+                                <option value="compact">경차</option>
+                            </select>
+                        </div>
 
-                <div class="d-flex gap-2">
-                    <button type="submit" class="btn btn-primary">입차 등록</button>
-                    <a href="/" class="btn btn-secondary">메인으로</a>
+                        <div class="col-md-6">
+                            <label for="driverName" class="form-label fw-semibold">운전자명</label>
+                            <input type="text" name="driverName" id="driverName" class="form-control" required placeholder="홍길동" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="phone" class="form-label fw-semibold">연락처</label>
+                            <input type="text" name="phone" id="phone" class="form-control" required placeholder="010-1234-5678" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="inTime" class="form-label fw-semibold">입차 시간</label>
+                            <input type="text" name="inTime" id="inTime" class="form-control bg-light"
+                                   value="<%= new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new java.util.Date()) %>"
+                                   readonly />
+                        </div>
+
+                        <div class="col-12 d-flex gap-2 mt-3">
+                            <button type="submit" class="btn btn-primary shadow-sm">
+                                <i class="fas fa-plus-circle me-1"></i> 입차 등록
+                            </button>
+                            <a href="/" class="btn btn-outline-secondary shadow-sm">
+                                <i class="fas fa-home me-1"></i> 메인으로
+                            </a>
+                        </div>
+                    </form>
                 </div>
-            </form>
+            </div>
         </main>
 
         <!-- footer 영역 -->

@@ -1,5 +1,7 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+
 <!-- Membership Management Page -->
 <!DOCTYPE html>
 
@@ -25,17 +27,21 @@
     <%@ include file="../layout/sidebar.jsp" %>
     <div id="layoutSidenav_content">
         <!-- 여기서 부터 메인 작업 시작. -->
-        <main>
-            <div class="container-fluid px-4">
-                <h1 class="mt-4">회원 목록</h1>
-                <div class="card mb-4">
-                    <div class="card-header">
-                        <i class="fas fa-table me-1"></i>
-                        등록된 회원 정보
-                    </div>
-                    <div class="card-body">
-                        <table id="membersTable" class="table table-bordered table-hover">
-                            <thead class="table-light text-center">
+        <main class="container-fluid px-4 py-4">
+            <h1 class="mb-4">회원 목록</h1>
+
+            <ol class="breadcrumb mb-4">
+                <li class="breadcrumb-item active">정액제 회원 정보</li>
+            </ol>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark text-white">
+                    <i class="fas fa-users me-2"></i> 등록된 회원 정보
+                </div>
+                <div class="card-body bg-light">
+                    <div class="table-responsive">
+                        <table id="membersTable" class="table table-bordered table-hover align-middle mb-0">
+                            <thead class="table-secondary text-center">
                             <tr>
                                 <th>차량번호</th>
                                 <th>운전자명</th>
@@ -44,36 +50,36 @@
                                 <th>종료일</th>
                             </tr>
                             </thead>
-                            <tbody>
-                            <%-- 반복될 부분 , 공백문자 대비 url jstl 코딩 , 파라미터로 넘길것. --%>
+                            <tbody class="text-center">
                             <c:forEach var="member" items="${members}">
-                                <tr class="text-center">
+                                <tr>
                                     <td>
                                         <c:url var="editUrl" value="/editMember.do">
-                                            <c:param name="carNumber" value="${member.carNumber}"/>
+                                            <c:param name="carNumber" value="${member.carNumber}" />
                                         </c:url>
-                                        <a class="text-decoration-none text-dark fw-bold"
-                                                href="${editUrl}"><c:out value="${member.carNumber}"/></a>
-
+                                        <a href="${editUrl}" class="text-decoration-none text-dark fw-bold">
+                                            <c:out value="${member.carNumber}" />
+                                        </a>
                                     </td>
-                                    <td><c:out value="${member.driverName}"/></td>
-                                    <td><c:out value="${member.phone}"/></td>
-                                    <td><c:out value="${member.startDate}"/></td>
-                                    <td><c:out value="${member.endDate}"/></td>
+                                    <td><c:out value="${member.driverName}" /></td>
+                                    <td><c:out value="${member.phone}" /></td>
+                                    <td><fmt:formatDate value="${startDate}" pattern="yyyy-MM-dd" /></td>
+                                    <td><fmt:formatDate value="${endDate}" pattern="yyyy-MM-dd" /></td>
                                 </tr>
                             </c:forEach>
-
                             </tbody>
                         </table>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="d-flex justify-content-end">
-                        <a href="/addMember.do" class="btn btn-dark">회원 등록</a>
-                    </div>
-                </div>
             </div>
 
+            <div class="row mt-3">
+                <div class="d-flex justify-content-end">
+                    <a href="/addMember.do" class="btn btn-dark shadow-sm">
+                        <i class="fas fa-user-plus me-1"></i> 회원 등록
+                    </a>
+                </div>
+            </div>
         </main>
         <!-- footer 영역 -->
         <%@ include file="../layout/footer.jsp" %>

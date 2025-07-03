@@ -29,53 +29,59 @@
         <main>
             <div class="container-fluid px-4">
                 <h1 class="mt-4">차량 목록</h1>
-                <div class="card mb-4">
-                    <div class="card-header">
-                        <i class="fas fa-table me-1"></i>
-                        차량 정보
-                    </div>
-                    <div class="card-body">
-                        <table id="membersTable" class="table table-bordered table-hover">
-                            <thead class="table-light text-center">
-                            <tr>
-                                <th>차량번호</th>
-                                <th>차량종류</th>
-                                <th>주차구역</th>
-                                <th>운전자명</th>
-                                <th>전화번호</th>
-                                <th>들어온 시간</th>
-                                <th>나간 시간</th>
-                                <th>주차 요금</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <%-- 반복될 부분 , 공백문자 대비 url jstl 코딩 , 파라미터로 넘길것. --%>
-                            <c:forEach var="log" items="${Logs}">
-                                <tr class="text-center">
-                                    <td><c:out value="${log.carNumber}" /></td>
-                                    <td><c:out value="${log.carTypeName}" /></td>
-                                    <td><c:out value="${log.parkingSpot}" /></td>
-                                    <td><c:out value="${log.driverName}" /></td>
-                                    <td><c:out value="${log.phone}" /></td>
-                                    <td><fmt:formatDate value="${log.inTimeAsDate}" pattern="yyyy-MM-dd HH:mm" /></td>
-                                    <td>
-                                        <c:choose>
-                                            <c:when test="${not empty log.outTimeAsDate}">
-                                                <fmt:formatDate value="${log.outTimeAsDate}" pattern="yyyy-MM-dd HH:mm" />
-                                            </c:when>
-                                            <c:otherwise>-</c:otherwise>
-                                        </c:choose>
-                                    </td>
-                                    <td><c:out value="${log.fee}" default="0" /> 원</td>
-                                </tr>
-                            </c:forEach>
+                <ol class="breadcrumb mb-4">
+                    <li class="breadcrumb-item active">차량 정보 조회</li>
+                </ol>
 
-                            </tbody>
-                        </table>
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-dark text-white">
+                        <i class="fas fa-table me-2"></i> 차량 정보
+                    </div>
+                    <div class="card-body bg-light">
+                        <div class="table-responsive">
+                            <table id="membersTable" class="table table-bordered table-hover align-middle mb-0">
+                                <thead class="table-secondary text-center">
+                                <tr>
+                                    <th>차량번호</th>
+                                    <th>차량종류</th>
+                                    <th>주차구역</th>
+                                    <th>운전자명</th>
+                                    <th>전화번호</th>
+                                    <th>입차 시간</th>
+                                    <th>출차 시간</th>
+                                    <th>주차 요금</th>
+                                    <th>장시간 주차</th>
+                                </tr>
+                                </thead>
+                                <tbody class="text-center">
+                                <c:forEach var="log" items="${Logs}">
+                                    <tr>
+                                        <td><c:out value="${log.carNumber}" /></td>
+                                        <td><c:out value="${log.carTypeName}" /></td>
+                                        <td><c:out value="${log.parkingSpot}" /></td>
+                                        <td><c:out value="${log.driverName}" /></td>
+                                        <td><c:out value="${log.phone}" /></td>
+                                        <td>
+                                            <fmt:formatDate value="${log.inTimeAsDate}" pattern="yyyy-MM-dd HH:mm" />
+                                        </td>
+                                        <td>
+                                            <c:choose>
+                                                <c:when test="${not empty log.outTimeAsDate}">
+                                                    <fmt:formatDate value="${log.outTimeAsDate}" pattern="yyyy-MM-dd HH:mm" />
+                                                </c:when>
+                                                <c:otherwise>-</c:otherwise>
+                                            </c:choose>
+                                        </td>
+                                        <td><c:out value="${log.fee}" default="0" /> 원</td>
+                                        <td><c:out value="${log.overstayed}"/></td>
+                                    </tr>
+                                </c:forEach>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
-
         </main>
         <!-- footer 영역 -->
         <%@ include file="../layout/footer.jsp" %>

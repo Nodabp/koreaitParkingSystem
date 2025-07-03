@@ -21,5 +21,7 @@ public class SearchController extends HttpServlet {
         List<ParkingLogWithCarDTO> dtos = parkingLogWithCarService.getParkingLogWithCarDTO();
         req.setAttribute("Logs", dtos);
         req.getRequestDispatcher("/WEB-INF/views/search/search.jsp").forward(req, resp);
+
+
     }
 }

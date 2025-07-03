@@ -23,14 +23,35 @@
     <!-- sidebar 영역 -->
     <%@ include file="../layout/sidebar.jsp" %>
     <div id="layoutSidenav_content">
+        
+        <main class="container-fluid px-4 py-4">
+            <h1 class="mb-4">출차 관리</h1>
+            <ol class="breadcrumb mb-4">
+                <li class="breadcrumb-item active">출차 처리</li>
+            </ol>
 
-        <main class="container-fluid px-4">
-            <h1 class="mt-4">출차 관리</h1>
-            <form action="/out.do" method="post">
-                <label>차량 번호:</label>
-                <input type="text" name="carNumber" required>
-                <button type="submit">출차</button>
-            </form>
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark text-white">
+                    <i class="fas fa-sign-out-alt me-2"></i> 차량 출차
+                </div>
+                <div class="card-body bg-light">
+                    <form action="${pageContext.request.contextPath}/out.do" method="post" class="row g-3">
+                        <div class="col-md-6">
+                            <label for="carNumber" class="form-label fw-semibold">차량 번호</label>
+                            <input type="text" id="carNumber" name="carNumber" class="form-control" placeholder="예: 12가3456" required />
+                        </div>
+
+                        <div class="col-12 d-flex gap-2 mt-3">
+                            <button type="submit" class="btn btn-primary shadow-sm">
+                                <i class="fas fa-sign-out-alt me-1"></i> 출차
+                            </button>
+                            <a href="/" class="btn btn-outline-secondary shadow-sm">
+                                <i class="fas fa-home me-1"></i> 메인으로
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </main>
         <!-- footer 영역 -->
         <%@ include file="../layout/footer.jsp" %>

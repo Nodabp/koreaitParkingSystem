@@ -1,47 +1,60 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+
 <main class="container-fluid px-4">
-    <h1 class="mt-4">주차관리 시스템 반월당점</h1>
+    <h1 class="mt-4">주차관리 시스템 <small class="text-muted">반월당점</small></h1>
     <ol class="breadcrumb mb-4">
         <li class="breadcrumb-item active">대시보드</li>
     </ol>
 
+    <!-- 요약 카드 영역 -->
     <div class="row">
-
-        <div class="col-xl-3 col-md-6">
-            <div class="card bg-light text-dark mb-4">
-                <div class="card-body">전체 주차 공간: ${spotSize}대</div>
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-start-primary shadow h-100 py-2 bg-light">
+                <div class="card-body">
+                    <div class="text-xs fw-bold text-primary text-uppercase mb-1">전체 주차 공간</div>
+                    <div class="h5 mb-0 fw-bold text-gray-800">${spotSize}대</div>
+                </div>
             </div>
         </div>
 
-        <div class="col-xl-3 col-md-6">
-            <div class="card bg-dark text-white mb-4">
-                <div class="card-body">사용 중: ${usedCount}대</div>
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-start-danger shadow h-100 py-2 bg-dark text-white">
+                <div class="card-body">
+                    <div class="text-xs fw-bold text-white text-uppercase mb-1">사용 중</div>
+                    <div class="h5 mb-0 fw-bold">${usedCount}대</div>
+                </div>
             </div>
         </div>
 
-        <div class="col-xl-3 col-md-6">
-            <div class="card bg-secondary text-white mb-4">
-                <div class="card-body">빈 자리: ${availableCount}대</div>
-            </div>
-        </div>
-        <div class="col-xl-3 col-md-6">
-            <div class="card mb-4" style="border-left: 5px solid #323232; background-color: #f9f9f9;">
-                <div class="card-body text-dark">장시간 주차: ${overstayedCount}대</div>
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-start-success shadow h-100 py-2 bg-secondary text-white">
+                <div class="card-body">
+                    <div class="text-xs fw-bold text-white text-uppercase mb-1">빈 자리</div>
+                    <div class="h5 mb-0 fw-bold">${availableCount}대</div>
+                </div>
             </div>
         </div>
 
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-start-dark shadow h-100 py-2 bg-light">
+                <div class="card-body">
+                    <div class="text-xs fw-bold text-dark text-uppercase mb-1">장시간 주차</div>
+                    <div class="h5 mb-0 fw-bold text-gray-800">${overstayedCount}대</div>
+                </div>
+            </div>
+        </div>
     </div>
-</main>
-<main class="container-fluid px-4">
-    <h2 class="mt-4">주차 공간 현황</h2>
-    <div class="row row-cols-2 row-cols-md-5 g-3 mt-3">
+
+    <!-- 주차 공간 현황 -->
+    <h2 class="mt-5">주차 공간 현황</h2>
+    <div class="row row-cols-2 row-cols-md-5 g-4 mt-3">
         <c:forEach var="spot" items="${spots}">
             <div class="col">
-                <div class="card text-center
-                ${spot.isOccupied ? "bg-dark text-white" : "bg-light text-black" }">
-                    <div class="card-body">
+                <div class="card text-center shadow
+                    ${spot.isOccupied ? "bg-dark text-white border-start-danger" : "bg-light text-dark border-start-success"}">
+                    <div class="card-body py-4">
                         <h5 class="card-title">P${spot.spotNumber}</h5>
-                        <p class="card-text">
+                        <p class="card-text fw-semibold">
                                 ${spot.isOccupied ? "사용 중" : "비어 있음"}
                         </p>
                     </div>

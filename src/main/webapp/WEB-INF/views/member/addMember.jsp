@@ -25,37 +25,54 @@
     <%@ include file="../layout/sidebar.jsp" %>
     <div id="layoutSidenav_content">
         <!-- 여기서 부터 메인 작업 시작. -->
-        <main class="container-fluid px-4">
-            <h1 class="mt-4">회원 정보 추가</h1>
-            <form action="/addMember.do" method="post" class="mt-4">
-                <div class="mb-3">
-                    <label for="carNumber" class="form-label">차량번호</label>
-                    <input type="text" class="form-control" id="carNumber" name="carNumber" required/>
-                </div>
+        <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
-                <div class="mb-3">
-                    <label for="driverName" class="form-label">운전자명</label>
-                    <input type="text" class="form-control" id="driverName" name="driverName" required />
-                </div>
+        <main class="container-fluid px-4 py-4">
+            <h1 class="mb-4">회원 정보 추가</h1>
 
-                <div class="mb-3">
-                    <label for="phone" class="form-label">전화번호</label>
-                    <input type="tel" class="form-control" id="phone" name="phone" required />
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark text-white">
+                    <i class="fas fa-user-plus me-2"></i> 신규 회원 등록
                 </div>
+                <div class="card-body bg-light">
+                    <form action="${pageContext.request.contextPath}/addMember.do" method="post" class="row g-4">
 
-                <div class="mb-3">
-                    <label for="startDate" class="form-label">시작일</label>
-                    <input type="date" class="form-control" id="startDate" name="startDate" required />
+                        <div class="col-md-6">
+                            <label for="carNumber" class="form-label fw-semibold">차량번호</label>
+                            <input type="text" class="form-control" id="carNumber" name="carNumber" required placeholder="예: 12가3456" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="driverName" class="form-label fw-semibold">운전자명</label>
+                            <input type="text" class="form-control" id="driverName" name="driverName" required placeholder="홍길동" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="phone" class="form-label fw-semibold">전화번호</label>
+                            <input type="tel" class="form-control" id="phone" name="phone" required placeholder="010-1234-5678" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="startDate" class="form-label fw-semibold">시작일</label>
+                            <input type="date" class="form-control" id="startDate" name="startDate" required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="endDate" class="form-label fw-semibold">종료일</label>
+                            <input type="date" class="form-control" id="endDate" name="endDate" required />
+                        </div>
+
+                        <div class="col-12 d-flex gap-2 mt-3">
+                            <button type="submit" class="btn btn-dark shadow-sm">
+                                <i class="fas fa-check me-1"></i> 등록 완료
+                            </button>
+                            <a href="/members.do" class="btn btn-outline-secondary shadow-sm">
+                                <i class="fas fa-times me-1"></i> 취소
+                            </a>
+                        </div>
+                    </form>
                 </div>
-
-                <div class="mb-3">
-                    <label for="endDate" class="form-label">종료일</label>
-                    <input type="date" class="form-control" id="endDate" name="endDate" required />
-                </div>
-
-                <button type="submit" class="btn btn-primary">등록 완료</button>
-                <a href="/members.do" class="btn btn-secondary">취소</a>
-            </form>
+            </div>
         </main>
         <!-- footer 영역 -->
         <%@ include file="../layout/footer.jsp" %>
