@@ -1,6 +1,7 @@
 <!-- Vehicle Out Page -->
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 
 <!DOCTYPE html>
 
@@ -60,13 +61,13 @@
                         <div class="card-body bg-light">
                             <ul class="list-group list-group-flush">
                                 <li class="list-group-item">
-                                    <strong>차량번호:</strong> ${result.carNumber}
+                                    <b>차량번호:</b> ${result.carNumber}
                                 </li>
                                 <li class="list-group-item">
-                                    <strong>요금:</strong> <fmt:formatNumber value="${result.fee}" type="currency" currencySymbol="₩"/>
+                                    <b>요금:</b> <fmt:formatNumber value="${result.fee}" type="currency" currencySymbol="₩"/>
                                 </li>
                                 <li class="list-group-item">
-                                    <strong>장시간 주차 횟수:</strong> ${result.longParkingDays}회
+                                    <b>장시간 주차 횟수:</b> ${result.longParkingDays}회
                                 </li>
                                 <c:if test="${isMonthly}">
                                     <li class="list-group-item">
