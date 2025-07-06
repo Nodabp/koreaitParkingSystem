@@ -21,8 +21,8 @@ public class MembersController extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        List<MonthlyMemberDTO> members = MonthlyMemberService.INSTANCE.getMonthlyMembers();
 
+        List<MonthlyMemberDTO> members = MonthlyMemberService.INSTANCE.getMonthlyMembers();
         List<MemberListDTO> list = members.stream().map(member -> {
             boolean isAnnual = MonthlyFeeService.INSTANCE.isEligibleForDiscount(member);
             int fee = MonthlyFeeService.INSTANCE.getMonthlyFee(member);
@@ -37,8 +37,6 @@ public class MembersController extends HttpServlet {
                     .monthlyFee(fee)
                     .build();
         }).toList();
-
-        log.info(list);
 
         req.setAttribute("members", list);
         req.getRequestDispatcher("/WEB-INF/views/member/member.jsp").forward(req, resp);
