@@ -1,4 +1,4 @@
-package com.koreait.koreaitparkingsystem.controller.loginController;
+package com.koreait.koreaitparkingsystem.controller.login;
 
 
 import com.koreait.koreaitparkingsystem.dto.AdminDTO;

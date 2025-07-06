@@ -1,4 +1,4 @@
-package com.koreait.koreaitparkingsystem.controller.outController;
+package com.koreait.koreaitparkingsystem.controller.outVehicle;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;

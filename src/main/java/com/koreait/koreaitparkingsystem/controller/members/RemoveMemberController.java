@@ -1,4 +1,4 @@
-package com.koreait.koreaitparkingsystem.controller.memberController;
+package com.koreait.koreaitparkingsystem.controller.members;
 
 import com.koreait.koreaitparkingsystem.service.MonthlyMemberService;
 import jakarta.servlet.annotation.WebServlet;

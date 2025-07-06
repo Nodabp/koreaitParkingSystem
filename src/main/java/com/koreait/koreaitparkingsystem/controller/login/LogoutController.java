@@ -1,4 +1,4 @@
-package com.koreait.koreaitparkingsystem.controller.loginController;
+package com.koreait.koreaitparkingsystem.controller.login;
 
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;

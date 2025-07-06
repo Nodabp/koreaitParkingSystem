@@ -1,4 +1,4 @@
-package com.koreait.koreaitparkingsystem.controller.pricingController;
+package com.koreait.koreaitparkingsystem.controller.pricing;
 
 import com.koreait.koreaitparkingsystem.dto.DiscountPolicyDTO;
 import com.koreait.koreaitparkingsystem.dto.PricingPolicyDTO;

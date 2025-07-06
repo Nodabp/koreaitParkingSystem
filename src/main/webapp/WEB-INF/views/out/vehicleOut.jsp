@@ -8,10 +8,11 @@
     <meta charset="UTF-8"/>
     <title>코리아 IT 주차관리 시스템</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- SB ADMIN 토글관련 -->
     <script src="/assets/js/scripts.js"></script>
-    <!-- Bootstrap 5 CSS (CDN) -->
+    <!-- Bootstrap 5 CSS -->
     <link href="/assets/css/styles.css" rel="stylesheet">
-    <!--폰트 어썸 임폿 -->
+    <!-- fontawesome -->
     <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
 
 </head>
@@ -42,7 +43,7 @@
                         </div>
 
                         <div class="col-12 d-flex gap-2 mt-3">
-                            <button type="submit" class="btn btn-primary shadow-sm">
+                            <button type="submit" class="btn btn-dark shadow-sm">
                                 <i class="fas fa-sign-out-alt me-1"></i> 출차
                             </button>
                             <a href="/" class="btn btn-outline-secondary shadow-sm">
@@ -58,13 +59,7 @@
     </div>
 </div>
 
-
-<!-- Bootstrap JS (Popper + Bootstrap Bundle) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
-        crossorigin="anonymous"></script>
-
-<!-- 부트스트랩 기본 js 임포트 -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js" crossorigin="anonymous"></script>
+<!-- simple-datatables -->
 <script src="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/umd/simple-datatables.min.js"
         crossorigin="anonymous"></script>
 </body>

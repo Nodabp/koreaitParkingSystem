@@ -54,7 +54,7 @@
                             <c:forEach var="member" items="${members}">
                                 <tr>
                                     <td>
-                                        <c:url var="editUrl" value="/editMember.do">
+                                        <c:url var="editUrl" value="/memberDetail.do">
                                             <c:param name="carNumber" value="${member.carNumber}" />
                                         </c:url>
                                         <a href="${editUrl}" class="text-decoration-none text-dark fw-bold">
@@ -92,8 +92,7 @@
         crossorigin="anonymous"></script>
 
 
-<!-- 부트스트랩 기본 js 임포트 -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js" crossorigin="anonymous"></script>
+<!-- simple-datatables -->
 <script src="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/umd/simple-datatables.min.js"
         crossorigin="anonymous"></script>
 

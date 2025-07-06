@@ -1,4 +1,4 @@
-package com.koreait.koreaitparkingsystem.controller.outController;
+package com.koreait.koreaitparkingsystem.controller.outVehicle;
 
 import com.koreait.koreaitparkingsystem.dto.ExitResultDTO;
 import com.koreait.koreaitparkingsystem.service.ExitService;

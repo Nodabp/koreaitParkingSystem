@@ -1,4 +1,4 @@
-package com.koreait.koreaitparkingsystem.controller.searchController;
+package com.koreait.koreaitparkingsystem.controller.search;
 
 
 import jakarta.servlet.ServletException;

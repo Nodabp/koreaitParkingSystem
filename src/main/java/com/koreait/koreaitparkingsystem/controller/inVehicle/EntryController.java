@@ -1,4 +1,4 @@
-package com.koreait.koreaitparkingsystem.controller.inController;
+package com.koreait.koreaitparkingsystem.controller.inVehicle;
 
 import com.koreait.koreaitparkingsystem.dto.CarDTO;
 import com.koreait.koreaitparkingsystem.service.EntryService;

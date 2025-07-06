@@ -25,9 +25,6 @@
   <%@ include file="../layout/sidebar.jsp" %>
   <div id="layoutSidenav_content">
     <!-- 여기서 부터 메인 작업 시작. -->
-    <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-    <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-
     <main class="container-fluid px-4 py-4">
       <h1 class="mb-4">회원 정보 수정</h1>
       <div class="card shadow-sm border-0">
@@ -68,14 +65,14 @@
             </div>
 
             <div class="col-12 d-flex gap-2 mt-3">
-              <button type="submit" class="btn btn-primary shadow-sm">
+              <button type="submit" class="btn btn-dark shadow-sm">
                 <i class="fas fa-save me-1"></i> 수정 완료
               </button>
 
               <c:url var="editUrl" value="/removeMember.do">
                 <c:param name="carNumber" value="${member.carNumber}" />
               </c:url>
-              <a href="${editUrl}" class="btn btn-danger shadow-sm">
+              <a href="${editUrl}" class="btn btn-outline-secondary shadow-sm">
                 <i class="fas fa-trash-alt me-1"></i> 삭제
               </a>
 
@@ -98,8 +95,7 @@
         crossorigin="anonymous"></script>
 
 
-<!-- 부트스트랩 기본 js 임포트 -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js" crossorigin="anonymous"></script>
+<!-- simple-datatables -->
 <script src="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/umd/simple-datatables.min.js"
         crossorigin="anonymous"></script>
 </body>

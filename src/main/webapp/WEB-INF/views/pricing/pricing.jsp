@@ -73,7 +73,7 @@
                         </div>
 
                         <div class="col-12 d-flex gap-2 mt-3">
-                            <button type="submit" class="btn btn-primary shadow-sm">
+                            <button type="submit" class="btn btn-dark shadow-sm">
                                 <i class="fas fa-save me-1"></i> 저장
                             </button>
                         </div>

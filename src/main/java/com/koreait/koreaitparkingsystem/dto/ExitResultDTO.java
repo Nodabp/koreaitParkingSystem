@@ -6,7 +6,6 @@ import lombok.*;
 @Builder
 @AllArgsConstructor
 @ToString
-
 public class ExitResultDTO {
     private final String carNumber;
     private final int fee;

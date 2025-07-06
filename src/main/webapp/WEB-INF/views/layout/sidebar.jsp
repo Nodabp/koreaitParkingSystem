@@ -3,41 +3,40 @@
     <nav class="sb-sidenav accordion sb-sidenav-light bg-white border-end" id="sidenavAccordion">
         <div class="sb-sidenav-menu">
             <div class="nav">
-                <%-- 기본 메뉴 영역 --%>
-                <div class="sb-sidenav-menu-heading">MENU</div>
+                <div class="sb-sidenav-menu-heading fs-6 text-muted">MENU</div>
 
-                <a class="nav-link" href="/main.do">
-                    <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
-                    대시 보드
+                <a class="nav-link d-flex align-items-center gap-2 text-dark" href="/main.do">
+                    <i class="fas fa-tachometer-alt fa-fw"></i>
+                    <span class="fs-6">대시 보드</span>
                 </a>
-                <a class="nav-link" href="/entry.do">
-                    <div class="sb-nav-link-icon"><i class="fa-solid fa-square-parking"></i></div>
-                    차량 입차
+                <a class="nav-link d-flex align-items-center gap-2 text-dark" href="/entry.do">
+                    <i class="fa-solid fa-square-parking fa-fw"></i>
+                    <span class="fs-6">차량 입차</span>
                 </a>
-                <a class="nav-link" href="/vehicleOut.do">
-                    <div class="sb-nav-link-icon"><i class="fa-solid fa-car-rear"></i></div>
-                    차량 출차
+                <a class="nav-link d-flex align-items-center gap-2 text-dark" href="/vehicleOut.do">
+                    <i class="fa-solid fa-car-rear fa-fw"></i>
+                    <span class="fs-6">차량 출차</span>
                 </a>
-                <a class="nav-link" href="/search.do">
-                    <div class="sb-nav-link-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
-                    차량 검색
+                <a class="nav-link d-flex align-items-center gap-2 text-dark" href="/search.do">
+                    <i class="fa-solid fa-magnifying-glass fa-fw"></i>
+                    <span class="fs-6">차량 검색</span>
                 </a>
-                <a class="nav-link" href="/members.do">
-                    <div class="sb-nav-link-icon"><i class="fa-solid fa-list"></i></div>
-                    회원 관리
+                <a class="nav-link d-flex align-items-center gap-2 text-dark" href="/members.do">
+                    <i class="fa-solid fa-list fa-fw"></i>
+                    <span class="fs-6">회원 관리</span>
                 </a>
-                <a class="nav-link" href="/pricing.do">
-                    <div class="sb-nav-link-icon"><i class="fa-solid fa-won-sign"></i></div>
-                    요금 관리
+                <a class="nav-link d-flex align-items-center gap-2 text-dark" href="/pricing.do">
+                    <i class="fa-solid fa-won-sign fa-fw"></i>
+                    <span class="fs-6">요금 관리</span>
                 </a>
             </div>
         </div>
-        <div class="sb-sidenav-footer">
+        <div class="sb-sidenav-footer bg-light text-muted fs-7">
             <c:if test="${not empty sessionScope.admin}">
-            <div class="small">Logged in as:</div>
+                <div class="small">Logged in as:</div>
                 ${sessionScope.admin.username}님 로그인 중
+            </c:if>
         </div>
-        </c:if>
     </nav>
 </div>
 
