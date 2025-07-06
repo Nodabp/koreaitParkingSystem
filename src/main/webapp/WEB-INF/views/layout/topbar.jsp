@@ -26,8 +26,8 @@
             <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown"
                aria-expanded="false"><i class="fas fa-user fa-fw"></i></a>
             <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark" aria-labelledby="navbarDropdown">
-                <li><a class="dropdown-item" href="#!">Settings</a></li>
-                <li><hr class="dropdown-divider"/></li>
+<%--                <li><a class="dropdown-item" href="#!">홈으로</a></li>--%>
+<%--                <li><hr class="dropdown-divider"/></li>--%>
                 <li><a class="dropdown-item" href="/logout.do">로그아웃</a></li>
             </ul>
         </li>

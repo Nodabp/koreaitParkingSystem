@@ -11,7 +11,7 @@
         <div class="col-xl-3 col-md-6 mb-4">
             <div class="card border-start-primary shadow h-100 py-2 bg-light">
                 <div class="card-body">
-                    <div class="text-xs fw-bold text-primary text-uppercase mb-1">전체 주차 공간</div>
+                    <div class="text-xs fw-bold text-dark text-uppercase mb-1">전체 주차 공간</div>
                     <div class="h5 mb-0 fw-bold text-gray-800">${spotSize}대</div>
                 </div>
             </div>

@@ -1,6 +1,8 @@
 package com.koreait.koreaitparkingsystem.controller.members;
 
+import com.koreait.koreaitparkingsystem.dto.MemberListDTO;
 import com.koreait.koreaitparkingsystem.dto.MonthlyMemberDTO;
+import com.koreait.koreaitparkingsystem.service.MonthlyFeeService;
 import com.koreait.koreaitparkingsystem.service.MonthlyMemberService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -19,16 +21,26 @@ public class MembersController extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        log.info("*******************MEMBER CONTROLLER(doGet)******************");
         List<MonthlyMemberDTO> members = MonthlyMemberService.INSTANCE.getMonthlyMembers();
-        for (MonthlyMemberDTO member : members) {
-            Date startDate = Date.valueOf(member.getStartDate());
-            Date endDate = Date.valueOf(member.getEndDate());
-            req.setAttribute("startDate", startDate);
-            req.setAttribute("endDate", endDate);
-        }
 
-        req.setAttribute("members", members);
+        List<MemberListDTO> list = members.stream().map(member -> {
+            boolean isAnnual = MonthlyFeeService.INSTANCE.isEligibleForDiscount(member);
+            int fee = MonthlyFeeService.INSTANCE.getMonthlyFee(member);
+
+            return MemberListDTO.builder()
+                    .carNumber(member.getCarNumber())
+                    .driverName(member.getDriverName())
+                    .phone(member.getPhone())
+                    .startDate(member.getStartDate())
+                    .endDate(member.getEndDate())
+                    .isAnnual(isAnnual)
+                    .monthlyFee(fee)
+                    .build();
+        }).toList();
+
+        log.info(list);
+
+        req.setAttribute("members", list);
         req.getRequestDispatcher("/WEB-INF/views/member/member.jsp").forward(req, resp);
     }
 }

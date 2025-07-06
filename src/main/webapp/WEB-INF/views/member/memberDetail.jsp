@@ -63,7 +63,7 @@
             <div class="col-md-6">
               <label class="form-label fw-semibold">회원 유형</label>
               <div class="form-control bg-white">
-            <span class="badge bg-${detail.annual ? 'success' : 'primary'}">
+            <span class="badge ${detail.annual ? 'bg-dark text-white' : 'bg-light text-dark'}">
               ${detail.annual ? '연정액 회원' : '월정액 회원'}
             </span>
               </div>

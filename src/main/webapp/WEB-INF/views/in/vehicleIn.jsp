@@ -1,5 +1,14 @@
-<!-- Vehicle In Page -->
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<!-- Vehicle In Page -->
+
+<c:if test="${not empty message}">
+    <script>alert("${message}");</script>
+</c:if>
+
+<c:if test="${not empty error}">
+    <script>alert("입차 실패: ${error}");</script>
+</c:if>
 
 <!DOCTYPE html>
 
@@ -25,8 +34,6 @@
     <%@ include file="../layout/sidebar.jsp" %>
     <div id="layoutSidenav_content">
         <!-- 여기서 부터 메인 작업 시작. -->
-        <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-
         <main class="container-fluid px-4 py-4">
             <h1 class="mb-4">입차 관리</h1>
             <ol class="breadcrumb mb-4">

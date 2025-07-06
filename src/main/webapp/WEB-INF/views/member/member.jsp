@@ -48,6 +48,8 @@
                                 <th>전화번호</th>
                                 <th>시작일</th>
                                 <th>종료일</th>
+                                <th>회원유형</th>
+                                <th>월 요금</th>
                             </tr>
                             </thead>
                             <tbody class="text-center">
@@ -55,16 +57,25 @@
                                 <tr>
                                     <td>
                                         <c:url var="editUrl" value="/memberDetail.do">
-                                            <c:param name="carNumber" value="${member.carNumber}" />
+                                            <c:param name="carNumber" value="${member.carNumber}"/>
                                         </c:url>
                                         <a href="${editUrl}" class="text-decoration-none text-dark fw-bold">
-                                            <c:out value="${member.carNumber}" />
+                                            <c:out value="${member.carNumber}"/>
                                         </a>
                                     </td>
-                                    <td><c:out value="${member.driverName}" /></td>
-                                    <td><c:out value="${member.phone}" /></td>
-                                    <td><fmt:formatDate value="${startDate}" pattern="yyyy-MM-dd" /></td>
-                                    <td><fmt:formatDate value="${endDate}" pattern="yyyy-MM-dd" /></td>
+                                    <td><c:out value="${member.driverName}"/></td>
+                                    <td><c:out value="${member.phone}"/></td>
+                                    <td>${member.startDate}</td>
+                                    <td>${member.endDate}</td>
+                                    <td>
+                                        <span class="badge ${member.annual ? 'text-bg-dark' : 'border border-dark text-dark'}">
+                                                ${member.annual ? '연정액' : '월정액'}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <fmt:formatNumber value="${member.monthlyFee}" type="currency"
+                                                          currencySymbol="₩"/>
+                                    </td>
                                 </tr>
                             </c:forEach>
                             </tbody>

@@ -55,7 +55,8 @@ public class EntryController extends HttpServlet {
         // 예외 발생 시 처리.
         try {
             entryService.processEntry(carDTO);
-            resp.sendRedirect("/main.do");
+            req.setAttribute("message", "입차가 성공적으로 등록되었습니다.");
+            req.getRequestDispatcher("/WEB-INF/views/in/vehicleIn.jsp").forward(req, resp);
         } catch (RuntimeException e) {
             log.error("입차 처리 중 오류 발생", e);
             req.setAttribute("error", e.getMessage());
