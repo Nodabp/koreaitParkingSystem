@@ -91,22 +91,37 @@
 <!-- simple-datatables.min.js-->
 <script src="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/umd/simple-datatables.min.js" crossorigin="anonymous"></script>
 <script>
-    window.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', () => {
         const table = document.getElementById('membersTable');
-        if (table) {
-            new simpleDatatables.DataTable(table, {
-                perPage: 20,
-                perPageSelect: [5, 10, 20, 50],
-                labels: {
-                    perPage: "페이지당 항목 수",
-                    noRows: "표시할 데이터가 없습니다",
-                    info: "총 {rows}건 중 {start}~{end} 표시 중",
-                    searchPlaceholder: "검색어 입력...",
-                    searchTitle: "검색"
-                }
-            });
-        }
+        if (!table) return;
+
+        const dataTable = new simpleDatatables.DataTable(table, {
+            perPage: 20,
+            perPageSelect: [5, 10, 20, 50],
+            labels: {
+                perPage: "페이지당 항목 수",
+                noRows: "표시할 데이터가 없습니다",
+                info: "총 {rows}건 중 {start}~{end} 표시 중",
+                searchPlaceholder: "검색어 입력...",
+                searchTitle: "검색",
+
+            }
+        });
+
+        // DOM이 완전히 구성된 후 검색어 적용
+        setTimeout(() => {
+            const params = new URLSearchParams(window.location.search);
+            const keyword = params.get("carNumber");
+
+            const searchInput = document.querySelector('.datatable-input');
+            if (keyword && searchInput) {
+                searchInput.value = keyword;
+
+                searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+        }, 300);
     });
+
 </script>
 </body>
 </html>

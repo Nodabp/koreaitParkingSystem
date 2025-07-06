@@ -1,6 +1,7 @@
 package com.koreait.koreaitparkingsystem.dao;
 
 import com.koreait.koreaitparkingsystem.util.DBConnection;
+import com.koreait.koreaitparkingsystem.vo.AdminVO;
 import lombok.Cleanup;
 import lombok.extern.log4j.Log4j2;
 
@@ -39,6 +40,25 @@ public enum AdminDAO {
             throw new RuntimeException(e);
         }
     }
+    public AdminVO findByUsername(String username) {
+        String sql = "SELECT * FROM admin WHERE username = ?";
+        try {
+            @Cleanup Connection connection = DBConnection.INSTANCE.getConnection();
+            @Cleanup PreparedStatement ps = connection.prepareStatement(sql);
+            ps.setString(1, username);
+            @Cleanup ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                return AdminVO.builder()
+                        .username(rs.getString("username"))
+                        .build();
+            }
+            return null;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 }
 
 

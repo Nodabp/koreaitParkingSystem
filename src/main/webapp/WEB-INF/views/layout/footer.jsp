@@ -4,9 +4,9 @@
         <div class="d-flex align-items-center justify-content-between small">
             <div class="text-muted">Copyright &copy; korea It Parking System</div>
             <div>
-                <a href="#">Privacy Policy</a>
+                <a href="#" class="text-dark">Privacy Policy</a>
                 &middot;
-                <a href="#">Terms &amp; Conditions</a>
+                <a href="#" class="text-dark">Terms &amp; Conditions</a>
             </div>
         </div>
     </div>

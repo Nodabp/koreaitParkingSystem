@@ -35,8 +35,39 @@
         crossorigin="anonymous"></script>
 
 <!-- 부트스트랩 기본 js 임포트 -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/umd/simple-datatables.min.js"
         crossorigin="anonymous"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // 코드 구현은 ai 사용함. ( 포멧팅 시간 단축 )
+        function updateDurations() {
+            const now = new Date();
+            document.querySelectorAll('.live-duration').forEach(el => {
+                const container = el.closest('.card-body');
+                const inTimeStr = container.getAttribute('data-in-time');
+                if (!inTimeStr) return;
+
+                const inTime = new Date(inTimeStr.replace(' ', 'T'));
+                if (isNaN(inTime)) {
+                    el.textContent = "시간 계산 오류!";
+                    return;
+                }
+
+                const diffMs = now - inTime;
+                const diffMins = Math.floor(diffMs / 60000);
+                const hours = Math.floor(diffMins / 60);
+                const minutes = diffMins % 60;
+
+                el.textContent = '주차 중: '+hours+'시간'+ minutes+'분';
+
+                // console.log(hours)
+                // console.log(minutes)
+            });
+        }
+
+        updateDurations();
+        setInterval(updateDurations, 60000);
+    });
+</script>
 </body>
 </html>

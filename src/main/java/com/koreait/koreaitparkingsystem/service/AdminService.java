@@ -27,4 +27,9 @@ public enum AdminService {
         AdminVO vo = modelMapper.map(dto, AdminVO.class);
         adminDAO.updatePassword(vo.getUsername(), vo.getPassword());
     }
+    public AdminDTO getAdminByUsername(String name) {
+        AdminVO vo = adminDAO.findByUsername(name);
+        if (vo == null) return null;
+        return modelMapper.map(vo, AdminDTO.class);
+    }
 }

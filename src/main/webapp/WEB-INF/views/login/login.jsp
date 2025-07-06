@@ -37,9 +37,8 @@
                                         <input class="form-check-input" id="rememberPassword" type="checkbox" name="remember" value="" />
                                         <label class="form-check-label" for="rememberPassword">자동 로그인</label>
                                     </div>
-                                    <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
-                                        <a class="small" href="#">비밀번호를 잊어 버리셨나요?</a>
-                                        <button type="submit" class="btn btn-primary">로그인</button>
+                                    <div class="d-flex align-items-end flex-column mt-4 mb-0">
+                                        <button type="submit" class="btn btn-dark">로그인</button>
                                     </div>
                                 </form>
                             </div>

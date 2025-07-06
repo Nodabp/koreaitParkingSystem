@@ -4,6 +4,7 @@ import com.koreait.koreaitparkingsystem.dto.ParkingLogWithCarDTO;
 import com.koreait.koreaitparkingsystem.dto.ParkingSpotDTO;
 import com.koreait.koreaitparkingsystem.service.ParkingLogWithCarService;
 import com.koreait.koreaitparkingsystem.service.ParkingSpotService;
+import com.koreait.koreaitparkingsystem.service.ParkingSpotStatusService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -14,6 +15,7 @@ import lombok.extern.log4j.Log4j2;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 @Log4j2
 @WebServlet("/main.do")
@@ -29,6 +31,12 @@ public class DashboardController extends HttpServlet {
             resp.sendRedirect(req.getContextPath() + "/login.do");
             return;
         }
+
+        //추가 구현
+        List<Map<String, Object>> liveStatus = ParkingSpotStatusService.INSTANCE.getLiveParkingStatus();
+        req.setAttribute("liveStatus", liveStatus);
+
+        log.info(liveStatus);
 
         // 대시보드 구현.
         List<ParkingSpotDTO> spots = ParkingSpotService.INSTANCE.getParkingSpots();

@@ -46,20 +46,60 @@
     </div>
 
     <!-- 주차 공간 현황 -->
-    <h2 class="mt-5">주차 공간 현황</h2>
+<%--    <h2 class="mt-5">주차 공간 현황</h2>--%>
+<%--    <div class="row row-cols-2 row-cols-md-5 g-4 mt-3">--%>
+<%--        <c:forEach var="spot" items="${spots}">--%>
+<%--            <div class="col">--%>
+<%--                <div class="card text-center shadow--%>
+<%--                    ${spot.isOccupied ? "bg-dark text-white border-start-danger" : "bg-light text-dark border-start-success"}">--%>
+<%--                    <div class="card-body py-4">--%>
+<%--                        <h5 class="card-title">P${spot.spotNumber}</h5>--%>
+<%--                        <p class="card-text fw-semibold">--%>
+<%--                                ${spot.isOccupied ? "사용 중" : "비어 있음"}--%>
+<%--                        </p>--%>
+<%--                    </div>--%>
+<%--                </div>--%>
+<%--            </div>--%>
+<%--        </c:forEach>--%>
+<%--    </div>--%>
+
+    <h2 class="mt-5 text-black">주차 공간 현황</h2>
     <div class="row row-cols-2 row-cols-md-5 g-4 mt-3">
         <c:forEach var="spot" items="${spots}">
             <div class="col">
-                <div class="card text-center shadow
-                    ${spot.isOccupied ? "bg-dark text-white border-start-danger" : "bg-light text-dark border-start-success"}">
-                    <div class="card-body py-4">
-                        <h5 class="card-title">P${spot.spotNumber}</h5>
-                        <p class="card-text fw-semibold">
-                                ${spot.isOccupied ? "사용 중" : "비어 있음"}
-                        </p>
+                <div class="card h-100 bg-white text-black border border-2 border-black shadow-sm">
+                    <div class="card-body d-flex flex-column justify-content-between"
+                            <c:forEach var="log" items="${liveStatus}">
+                                <c:if test="${log.spotNumber == spot.spotNumber}">
+                                    data-in-time="${log.inTime}"
+                                </c:if>
+                            </c:forEach>
+                    >
+                        <h5 class="card-title fw-bold">P${spot.spotNumber}</h5>
+
+                        <c:choose>
+                            <c:when test="${spot.isOccupied}">
+                                <c:forEach var="log" items="${liveStatus}">
+                                    <c:if test="${log.spotNumber == spot.spotNumber}">
+                                        <p class="mb-1"><strong>${log.carNumber}</strong></p>
+                                        <p class="mb-1 small">운전자: ${log.driverName}</p>
+                                        <p class="live-duration small"> 계산 중...</p>
+                                        <c:if test="${log.overstayed}">
+                                            <span class="badge bg-black text-white">장기 주차</span>
+                                        </c:if>
+                                    </c:if>
+                                </c:forEach>
+                            </c:when>
+                            <c:otherwise>
+                                <p> 비어 있음</p>
+                            </c:otherwise>
+                        </c:choose>
                     </div>
                 </div>
             </div>
         </c:forEach>
     </div>
+
+
+
 </main>
