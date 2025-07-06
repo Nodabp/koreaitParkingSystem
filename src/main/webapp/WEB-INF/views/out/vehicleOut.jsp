@@ -58,6 +58,13 @@
         <%@ include file="../layout/footer.jsp" %>
     </div>
 </div>
+<script>
+    const carNumInput = document.querySelector("#carNumber");
+    const params = new URLSearchParams(window.location.search);
+    const carNum = params.get("carNumber");
+
+    carNumInput.value = carNum ? carNum : "";
+</script>
 
 <!-- simple-datatables -->
 <script src="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/umd/simple-datatables.min.js"

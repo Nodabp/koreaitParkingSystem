@@ -81,7 +81,7 @@
                             <c:when test="${spot.isOccupied}">
                                 <c:forEach var="log" items="${liveStatus}">
                                     <c:if test="${log.spotNumber == spot.spotNumber}">
-                                        <p class="mb-1"><strong>${log.carNumber}</strong></p>
+                                        <p class="mb-1"><b><a href="vehicleOut.do?carNumber=${log.carNumber}" class="text-dark text-decoration-none">${log.carNumber}</a></b></p>
                                         <p class="mb-1 small">운전자: ${log.driverName}</p>
                                         <p class="live-duration small"> 계산 중...</p>
                                         <c:if test="${log.overstayed}">
