@@ -22,5 +22,6 @@ public class MembersController extends HttpServlet {
         List<MonthlyMemberDTO> members = MonthlyMemberService.INSTANCE.getMonthlyMembers();
         req.setAttribute("members", members);
         req.getRequestDispatcher("/WEB-INF/views/member/member.jsp").forward(req, resp);
+
     }
 }

@@ -67,6 +67,8 @@
         <a href="${editUrl}" class="btn btn-danger">삭제</a>
         <a href="/members.do" class="btn btn-secondary">취소</a>
       </form>
+      <label for="monthlyMember" class="form-label">월 주차 회원</label>
+      <input type="text" class="form-control" name="monthlyMember" id="monthlyMember" value="${member.}" readonly>
     </main>
     <!-- footer 영역 -->
     <%@ include file="../layout/footer.jsp" %>
