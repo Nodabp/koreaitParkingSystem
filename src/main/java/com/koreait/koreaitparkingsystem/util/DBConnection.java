@@ -27,7 +27,7 @@ public enum DBConnection {
             }
             props.load(input);
         } catch (IOException e) {
-            throw new RuntimeException("⚠ setting.properties 로드 실패", e);
+            throw new RuntimeException("setting.properties 로드 실패", e);
         }
 
         // DB 연결 정보 세팅
