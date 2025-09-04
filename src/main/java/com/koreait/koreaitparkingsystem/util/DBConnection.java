@@ -17,8 +17,8 @@ public enum DBConnection {
         HikariConfig config = new HikariConfig();
 
         config.setDriverClassName("com.mysql.cj.jdbc.Driver");
-        config.setJdbcUrl("jdbc:mysql://sa98077.ipdisk.co.kr:3306/koreaPark");
-        config.setUsername("kdh");
+        config.setJdbcUrl("db.url");
+        config.setUsername("db.username");
         config.setPassword("REMOVED_CREDENTIAL");
         config.addDataSourceProperty("cachePrepStmts", "true"); // ps
         config.addDataSourceProperty("prepStmtCacheSize", "250"); // ps의 캐시 크기
