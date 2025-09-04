@@ -1,5 +1,6 @@
 package com.koreait.koreaitparkingsystem.dao;
 
+import com.koreait.koreaitparkingsystem.util.DBConnection;
 import lombok.extern.log4j.Log4j2;
 import org.junit.jupiter.api.Test;
 
@@ -11,10 +12,13 @@ class AdminDAOTest {
 
     @Test
     void login() {
-        log.info(dao.login("admin", "1234"));
+        log.info(dao.login("admin@1.com", "1234"));
     }
 
     @Test
     void updatePassword() {
+    }
+    @Test
+    void getConnection(){
     }
 }
